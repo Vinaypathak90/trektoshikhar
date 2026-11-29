@@ -1,5 +1,20 @@
 import { AGENCY_CONTACT } from '../data/treksData';
 
+let dynamicWhatsAppNumber = '918958489128';
+
+export function setDynamicWhatsAppNumber(num) {
+  if (!num) return;
+  const digits = String(num).replace(/\D/g, '');
+  dynamicWhatsAppNumber = digits.length === 10 ? `91${digits}` : (digits || '918958489128');
+  if (AGENCY_CONTACT) {
+    AGENCY_CONTACT.whatsappNumber = dynamicWhatsAppNumber;
+  }
+}
+
+export function getDynamicWhatsAppNumber() {
+  return dynamicWhatsAppNumber || AGENCY_CONTACT?.whatsappNumber || '918958489128';
+}
+
 /**
  * Builds a clean, professional, high-converting WhatsApp message
  * tailored to the specific trek and package selected by the user.
@@ -77,8 +92,8 @@ Thank you!`;
  * Directly launches WhatsApp with zero intermediate forms.
  * Opens in a new tab, or redirects smoothly if popup blocker restricts new tabs.
  */
-export function openWhatsAppBooking({ trek = null, pkg = null, customNote = '' } = {}) {
-  const phone = AGENCY_CONTACT.whatsappNumber || '918791218377';
+export function openWhatsAppBooking({ trek = null, pkg = null, customNote = '', whatsappNumber = null } = {}) {
+  const phone = whatsappNumber || getDynamicWhatsAppNumber();
   const message = buildWhatsAppBookingMessage({ trek, pkg, customNote });
   const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 

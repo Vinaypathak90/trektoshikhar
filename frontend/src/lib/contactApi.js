@@ -13,7 +13,15 @@ export async function getContactData({ admin = false } = {}) {
       : await fetch(endpoint);
 
     if (!res.ok) {
-      throw new Error(`Failed to load contact data: ${res.statusText}`);
+      // If admin endpoint returned 401 (e.g. stale token), gracefully fallback to public endpoint
+      if (admin && res.status === 401) {
+        console.warn('Admin token unauthorized on contact endpoint, falling back to public data.');
+        const fallbackRes = await fetch(`${API_BASE_URL}/contact`);
+        if (fallbackRes.ok) {
+          return await fallbackRes.json();
+        }
+      }
+      throw new Error(`Failed to load contact data: ${res.statusText || res.status}`);
     }
     return await res.json();
   } catch (error) {

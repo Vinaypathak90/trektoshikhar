@@ -12,6 +12,7 @@ import BlogPage from './components/BlogPage';
 import BlogDetailPage from './components/BlogDetailPage';
 import BookingModal from './components/BookingModal';
 import { openWhatsAppBooking } from './lib/whatsapp';
+import { useContact } from './context/ContactContext';
 import TrekCard from './components/TrekCard';
 import WhyChooseSection from './components/WhyChooseSection';
 import GoogleReviewsMarquee from './components/GoogleReviewsMarquee';
@@ -638,10 +639,11 @@ export default function App() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [bookingTrek, setBookingTrek] = useState(null);
   const [selectedPackage, setSelectedPackage] = useState(null);
+  const { callUrl, displayPhone, openWhatsAppBooking: triggerWhatsAppBooking } = useContact();
 
   const handleOpenBooking = (trek = null, pkg = null) => {
     // Direct 1-Click WhatsApp Booking — zero intermediate forms!
-    openWhatsAppBooking({ trek, pkg });
+    triggerWhatsAppBooking({ trek, pkg });
   };
 
   return (
@@ -916,11 +918,12 @@ export default function App() {
                 Blog
               </button>
               <a
-                href="tel:+918791218377"
+                href={callUrl}
                 className="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[#FFD700] hover:bg-[#E5383B] hover:text-white hover:border-[#E5383B] font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+                title={`Call: ${displayPhone}`}
               >
                 <Phone className="w-3.5 h-3.5" />
-                <span>+91 87912 18377</span>
+                <span>{displayPhone}</span>
               </a>
             </div>
 

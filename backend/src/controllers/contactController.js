@@ -16,7 +16,7 @@ export const DEFAULT_CONTACT_SETTINGS = {
   id: 'global',
   phone: '+91 87912 18377',
   display_phone: '+91 87912 18377',
-  whatsapp: '918791218377',
+  whatsapp: '918958489128',
   email: 'bookings@trektoshikhar.com',
   hours: '7:00 AM – 10:00 PM IST (Mon – Sun)',
   emergency_line: '24/7 Active Trail Dispatch & Rescue Helpline',
@@ -335,15 +335,22 @@ export const updateContactSettings = async (req, res) => {
     const body = req.body || {};
     const local = readLocalStore();
 
+    // Sanitize WhatsApp number (ensure clean digits and 91 prefix for 10-digit Indian numbers)
+    let cleanWhatsApp = body.whatsapp || local.settings.whatsapp || '918958489128';
+    if (cleanWhatsApp) {
+      const digits = String(cleanWhatsApp).replace(/\D/g, '');
+      cleanWhatsApp = digits.length === 10 ? `91${digits}` : (digits || '918958489128');
+    }
+
     const updated = {
       ...local.settings,
-      phone: body.phone || local.settings.phone,
-      display_phone: body.display_phone || body.phone || local.settings.phone,
-      whatsapp: body.whatsapp || local.settings.whatsapp,
-      email: body.email || local.settings.email,
-      hours: body.hours || local.settings.hours,
-      emergency_line: body.emergency_line || local.settings.emergency_line,
-      response_time: body.response_time || local.settings.response_time,
+      phone: body.phone?.trim() || local.settings.phone || '+91 87912 18377',
+      display_phone: body.display_phone?.trim() || body.phone?.trim() || local.settings.display_phone || '+91 87912 18377',
+      whatsapp: cleanWhatsApp,
+      email: body.email?.trim() || local.settings.email || 'bookings@trektoshikhar.com',
+      hours: body.hours?.trim() || local.settings.hours,
+      emergency_line: body.emergency_line?.trim() || local.settings.emergency_line,
+      response_time: body.response_time?.trim() || local.settings.response_time,
       updated_at: new Date().toISOString()
     };
 

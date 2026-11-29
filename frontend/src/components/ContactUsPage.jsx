@@ -28,8 +28,8 @@ import { getContactData, submitInquiry } from '../lib/contactApi';
 
 // Helper to generate sanitized WhatsApp URL with prefilled text
 const getCleanWhatsAppUrl = (rawPhone, customMessage) => {
-  const digits = String(rawPhone || '918791218377').replace(/\D/g, '');
-  const cleanPhone = digits.length === 10 ? `91${digits}` : (digits || '918791218377');
+  const digits = String(rawPhone || '918958489128').replace(/\D/g, '');
+  const cleanPhone = digits.length === 10 ? `91${digits}` : (digits || '918958489128');
   const msg = customMessage || 'Namaste TrekToShikhar Team! 🏔️ I am reaching out from your Contact Us page and would like to inquire about upcoming Himalayan treks, batch dates, and bookings.';
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
 };
@@ -42,7 +42,7 @@ export default function ContactUsPage({ onBackToHome, onOpenBookingModal }) {
   // Dynamic Settings & Offices State
   const [settings, setSettings] = useState({
     phone: AGENCY_CONTACT.displayPhone || "+91 87912 18377",
-    whatsapp: AGENCY_CONTACT.whatsappNumber || "918791218377",
+    whatsapp: AGENCY_CONTACT.whatsappNumber || "918958489128",
     email: AGENCY_CONTACT.email || "bookings@trektoshikhar.com",
     hours: "7:00 AM – 10:00 PM IST (Mon – Sun)",
     emergency_line: "24/7 Active Trail Dispatch & Rescue Helpline",
@@ -377,18 +377,20 @@ export default function ContactUsPage({ onBackToHome, onOpenBookingModal }) {
               <a
                 href={`tel:${String(settings.phone || '+918791218377').replace(/[^\d+]/g, '')}`}
                 className="flex-1 py-2 px-3 rounded-xl bg-neutral-900 text-white text-xs font-bold text-center hover:bg-[#E5383B] transition-colors flex items-center justify-center gap-1.5"
+                title={`Call Coordinator: ${settings.phone || '+91 87912 18377'}`}
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>Call Now</span>
               </a>
               <a
                 href={getCleanWhatsAppUrl(
-                  settings.whatsapp || settings.phone,
+                  settings.whatsapp || '918958489128',
                   "Namaste TrekToShikhar Team! 🏔️ I am reaching out from your Contact Us page and would like to inquire about upcoming Himalayan treks, batch dates, and bookings."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 py-2 px-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold text-center transition-colors flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                title={`WhatsApp: ${settings.whatsapp || '8958489128'}`}
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>WhatsApp</span>
@@ -582,7 +584,7 @@ export default function ContactUsPage({ onBackToHome, onOpenBookingModal }) {
                       required
                       value={formData.phone}
                       onChange={handleInputChange}
-                      placeholder="e.g. 8791218377"
+                      placeholder="e.g. 8958489128"
                       className="w-full px-4 py-3 rounded-2xl border border-neutral-200 text-sm focus:outline-none focus:border-[#E5383B] focus:ring-2 focus:ring-[#E5383B]/15 bg-neutral-50/50"
                     />
                   </div>
@@ -894,19 +896,20 @@ export default function ContactUsPage({ onBackToHome, onOpenBookingModal }) {
                 Talk Directly with Our Lead Guide
               </h3>
               <p className="text-neutral-300 text-xs sm:text-sm mt-1">
-                Call or WhatsApp anytime at <strong className="text-white">{settings.phone || '+91 87912 18377'}</strong>.
+                Call anytime at <strong className="text-white">{settings.phone || '+91 87912 18377'}</strong> or WhatsApp at <strong className="text-[#25D366]">{settings.whatsapp || '8958489128'}</strong>.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 relative z-10 shrink-0">
               <a
                 href={getCleanWhatsAppUrl(
-                  settings.whatsapp || settings.phone,
+                  settings.whatsapp || '918958489128',
                   "Namaste TrekToShikhar Team! 🏔️ I would like to speak directly with the Lead Mountain Coordinator regarding upcoming Himalayan treks, custom batches, and weather advisories."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs sm:text-sm shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer flex items-center gap-2"
+                title={`Chat with us on WhatsApp at ${settings.whatsapp || '8958489128'}`}
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Chat on WhatsApp</span>
@@ -915,6 +918,7 @@ export default function ContactUsPage({ onBackToHome, onOpenBookingModal }) {
               <a
                 href={`tel:${String(settings.phone || '+918791218377').replace(/[^\d+]/g, '')}`}
                 className="px-6 py-3.5 rounded-2xl bg-white hover:bg-[#FFD700] text-[#0A0A0A] font-extrabold text-xs sm:text-sm shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer flex items-center gap-2"
+                title={`Call Lead Guide: ${settings.phone || '+91 87912 18377'}`}
               >
                 <Phone className="w-4 h-4 text-[#E5383B]" />
                 <span>Call Now</span>

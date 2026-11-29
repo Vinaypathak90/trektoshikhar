@@ -160,11 +160,16 @@ export async function checkAdminSession() {
   try {
     const res = await fetch(`${API_BASE}/auth/me`, {
       method: 'GET',
-      headers: getHeaders(),
+      headers: getAuthHeaders(),
       credentials: 'include'
     });
 
-    const data = await res.json();
+    if (res.status === 401 || res.status === 403) {
+      setStoredAdminSession(null);
+      return { authenticated: false, admin: null };
+    }
+
+    const data = await res.json().catch(() => ({}));
     if (res.ok && data.authenticated && data.admin) {
       // Refresh local cache
       const prev = getStoredAdminSession() || {};
@@ -176,7 +181,7 @@ export async function checkAdminSession() {
     setStoredAdminSession(null);
     return { authenticated: false, admin: null };
   } catch (err) {
-    // If backend offline, fallback to valid cached session if not expired
+    // If backend offline or network error, fallback to valid cached session if not expired
     const local = getStoredAdminSession();
     if (local?.admin && local?.token) {
       return { authenticated: true, admin: local.admin, isOfflineFallback: true };
@@ -192,7 +197,7 @@ export async function logoutAdmin() {
   try {
     await fetch(`${API_BASE}/auth/logout`, {
       method: 'POST',
-      headers: getHeaders(),
+      headers: getAuthHeaders(),
       credentials: 'include'
     });
   } catch (err) {

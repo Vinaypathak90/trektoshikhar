@@ -1316,7 +1316,7 @@ export const TREKS = [
 
 export const AGENCY_CONTACT = {
   name: "TrekToShikhar",
-  whatsappNumber: "918791218377", // E.164 format for wa.me
+  whatsappNumber: "918958489128", // E.164 format for wa.me
   displayPhone: "+91 87912 18377",
   email: "bookings@trektoshikhar.com",
   baseLocations: ["Shimla, Himachal Pradesh", "Dehradun, Uttarakhand"]

@@ -14,9 +14,11 @@ import { TREKS as FALLBACK_TREKS } from '../data/treksData';
 import { getTreks, getCachedTreks, getCachedTrekMeta } from '../lib/trekApi';
 import TrekCard from './TrekCard';
 import GoogleReviewsMarquee from './GoogleReviewsMarquee';
+import { useContact } from '../context/ContactContext';
 
 export default function AllTreksPage({ onBackToHome, onSelectTrek, onBookTrek }) {
   const navigate = useNavigate();
+  const { callUrl, displayPhone, openWhatsAppBooking } = useContact();
   const handleBack = onBackToHome || (() => navigate('/'));
   const handleSelect = onSelectTrek || ((trek) => navigate(`/track/${trek.slug}`));
 
@@ -311,7 +313,10 @@ export default function AllTreksPage({ onBackToHome, onSelectTrek, onBookTrek })
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <button
-                onClick={() => onBookTrek && onBookTrek(treksList[0])}
+                onClick={() => {
+                  if (onBookTrek) onBookTrek(treksList[0]);
+                  else openWhatsAppBooking({ trek: treksList[0] });
+                }}
                 className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#E5383B] to-[#C92A2A] hover:from-white hover:to-white hover:text-[#0A0A0A] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_12px_30px_rgba(229,56,59,0.45)] hover:scale-105 active:scale-95 transition-all cursor-pointer inline-flex items-center justify-center gap-2"
               >
                 <MessageSquare className="w-4 h-4" />
@@ -319,11 +324,12 @@ export default function AllTreksPage({ onBackToHome, onSelectTrek, onBookTrek })
               </button>
 
               <a
-                href="tel:+918791218377"
+                href={callUrl}
                 className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-[#FFD700] hover:text-[#0A0A0A] text-white border border-white/15 font-bold text-xs sm:text-sm transition-all cursor-pointer inline-flex items-center justify-center gap-2"
+                title={`Call: ${displayPhone}`}
               >
                 <Phone className="w-4 h-4" />
-                <span>Call +91 87912 18377</span>
+                <span>Call {displayPhone}</span>
               </a>
             </div>
           </div>

@@ -1,19 +1,18 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 import { Phone } from 'lucide-react';
-import { AGENCY_CONTACT } from '../data/treksData';
+import { useContact } from '../context/ContactContext';
 
 export default function FloatingContactButtons() {
   const location = useLocation();
-  const phoneNumber = AGENCY_CONTACT.whatsappNumber || "918791218377";
-  const displayPhone = AGENCY_CONTACT.displayPhone || "+91 87912 18377";
+  const { whatsapp, displayPhone, callUrl, getWhatsAppUrl } = useContact();
   
   // Detect if on Trek Detail page where sticky bottom booking bar is present
   const isTrekDetailPage = location.pathname.startsWith('/track/') || location.pathname.startsWith('/trek/');
 
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+  const whatsappUrl = getWhatsAppUrl(
     "Hello TrekToShikhar Team! I am exploring Himalayan treks on your website and would like to inquire about upcoming batches."
-  )}`;
+  );
 
   return (
     <div 
@@ -35,7 +34,7 @@ export default function FloatingContactButtons() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Chat with us on WhatsApp at 8791218377"
+          aria-label={`Chat with us on WhatsApp at ${whatsapp}`}
           className="relative w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-[0_8px_20px_rgba(37,211,102,0.4)] hover:shadow-[0_12px_28px_rgba(37,211,102,0.6)] hover:scale-108 active:scale-95 transition-all duration-300 cursor-pointer"
         >
           {/* Subtle Radar Pulse Ring */}
@@ -58,8 +57,8 @@ export default function FloatingContactButtons() {
 
         {/* Call Icon Button */}
         <a
-          href={`tel:+918791218377`}
-          aria-label="Direct phone call to 8791218377"
+          href={callUrl}
+          aria-label={`Direct phone call to ${displayPhone}`}
           className="relative w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#0284C7] hover:bg-[#0369a1] text-white flex items-center justify-center shadow-[0_8px_20px_rgba(2,132,199,0.4)] hover:shadow-[0_12px_28px_rgba(2,132,199,0.6)] hover:scale-108 active:scale-95 transition-all duration-300 cursor-pointer"
         >
           <Phone className="w-5 h-5 sm:w-5.5 sm:h-5.5 text-white stroke-[2.2]" />

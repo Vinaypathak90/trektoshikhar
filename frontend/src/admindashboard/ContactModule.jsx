@@ -50,7 +50,7 @@ export default function ContactModule() {
   const [contactSettings, setContactSettings] = useState({
     phone: '+91 87912 18377',
     display_phone: '+91 87912 18377',
-    whatsapp: '918791218377',
+    whatsapp: '918958489128',
     email: 'bookings@trektoshikhar.com',
     hours: '7:00 AM – 10:00 PM IST (Mon – Sun)',
     emergency_line: '24/7 Active Trail Dispatch & Rescue Helpline',
@@ -102,7 +102,11 @@ export default function ContactModule() {
   const loadData = async () => {
     setIsLoading(true);
     try {
-      const res = await getContactData({ admin: true });
+      let res = await getContactData({ admin: true });
+      if (!res || !res.success) {
+        // Fallback to public contact settings so data is always loaded
+        res = await getContactData({ admin: false });
+      }
       if (res && res.success) {
         if (res.settings) setContactSettings(res.settings);
         if (Array.isArray(res.offices)) setOfficesList(res.offices);
@@ -139,8 +143,24 @@ export default function ContactModule() {
     e.preventDefault();
     setIsSaving(true);
     try {
-      await updateContactSettings(contactSettings);
-      showToast('Official Helplines & Settings saved successfully!');
+      // Clean WhatsApp digits
+      const digits = String(contactSettings.whatsapp || '').replace(/\D/g, '');
+      const cleanWa = digits.length === 10 ? `91${digits}` : digits;
+
+      const payload = {
+        ...contactSettings,
+        whatsapp: cleanWa,
+        display_phone: contactSettings.phone
+      };
+
+      const res = await updateContactSettings(payload);
+      if (res && res.settings) {
+        setContactSettings(res.settings);
+        try {
+          localStorage.setItem('tts_contact_settings_cache', JSON.stringify(res.settings));
+        } catch {}
+      }
+      showToast('Official Helplines & Settings saved successfully to database!');
     } catch (err) {
       console.error(err);
       showToast('Saved locally: ' + err.message);
@@ -580,123 +600,250 @@ export default function ContactModule() {
       )}
 
       {/* ====================================================================
-          TAB 2: HELPLINES & CONTACT SETTINGS
+          TAB 2: HELPLINES & CONTACT SETTINGS (CALL NUMBER + WHATSAPP NUMBER)
          ==================================================================== */}
       {activeTab === 'contact_info' && (
-        <form onSubmit={handleSaveContactInfo} className="bg-white rounded-3xl p-6 sm:p-8 border border-neutral-200/90 shadow-2xs space-y-6 animate-editorial-fade">
-          <div className="border-b border-neutral-100 pb-4">
-            <h3 className="font-outfit font-black text-lg text-[#0A0A0A]">
-              Official Helplines &amp; Operations Support
-            </h3>
-            <p className="text-xs text-neutral-500 mt-0.5">
-              Syncs phone numbers, WhatsApp, and emergency lines across Navbar, Floating Hotline, Contact page, and booking alerts.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <form onSubmit={handleSaveContactInfo} className="space-y-6 animate-editorial-fade">
+          
+          {/* Banner Header */}
+          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-neutral-200/90 shadow-2xs flex flex-wrap items-center justify-between gap-4">
             <div>
-              <label className="block text-xs font-bold text-neutral-700 mb-1.5">
-                Primary Phone Display *
-              </label>
-              <div className="relative">
-                <Phone className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  required
-                  value={contactSettings.phone}
-                  onChange={(e) => setContactSettings(p => ({ ...p, phone: e.target.value, display_phone: e.target.value }))}
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs sm:text-sm font-bold focus:border-[#E5383B] focus:outline-none"
-                />
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#E5383B] bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200">
+                  Live Database Sync
+                </span>
+                <span className="text-xs text-neutral-400">• Dynamic Numbers Management</span>
               </div>
+              <h3 className="font-outfit font-black text-xl text-[#0A0A0A] mt-1">
+                Website Contact Numbers &amp; Helplines Configuration
+              </h3>
+              <p className="text-xs text-neutral-500 mt-1 max-w-2xl leading-relaxed">
+                Configure two separate dedicated numbers: one for direct voice calls &amp; hotline, and one for official WhatsApp chats &amp; 1-click bookings. Changes save to the database and sync instantly across the entire live website!
+              </p>
             </div>
 
-            <div>
-              <label className="block text-xs font-bold text-neutral-700 mb-1.5">
-                WhatsApp E.164 Number (e.g. 918791218377) *
-              </label>
-              <div className="relative">
-                <MessageSquare className="w-4 h-4 text-[#25D366] absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  required
-                  value={contactSettings.whatsapp}
-                  onChange={(e) => setContactSettings(p => ({ ...p, whatsapp: e.target.value }))}
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs sm:text-sm font-bold focus:border-[#E5383B] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-neutral-700 mb-1.5">
-                Official Inquiries Email *
-              </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="email"
-                  required
-                  value={contactSettings.email}
-                  onChange={(e) => setContactSettings(p => ({ ...p, email: e.target.value }))}
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs sm:text-sm focus:border-[#E5383B] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-neutral-700 mb-1.5">
-                Operational Support Hours
-              </label>
-              <div className="relative">
-                <Clock className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={contactSettings.hours}
-                  onChange={(e) => setContactSettings(p => ({ ...p, hours: e.target.value }))}
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs sm:text-sm focus:border-[#E5383B] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-neutral-700 mb-1.5">
-                24/7 Emergency Trail Dispatch Line
-              </label>
-              <div className="relative">
-                <ShieldCheck className="w-4 h-4 text-[#E5383B] absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={contactSettings.emergency_line}
-                  onChange={(e) => setContactSettings(p => ({ ...p, emergency_line: e.target.value }))}
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs sm:text-sm focus:border-[#E5383B] focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-neutral-700 mb-1.5">
-                Response Time Promise
-              </label>
-              <div className="relative">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={contactSettings.response_time}
-                  onChange={(e) => setContactSettings(p => ({ ...p, response_time: e.target.value }))}
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs sm:text-sm focus:border-[#E5383B] focus:outline-none"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-neutral-100 flex justify-end">
             <button
               type="submit"
               disabled={isSaving}
-              className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#E5383B] to-[#C92A2A] hover:bg-neutral-950 text-white text-xs font-black uppercase tracking-wider shadow-md hover:shadow-xl transition cursor-pointer"
+              className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#E5383B] to-[#C92A2A] hover:bg-neutral-950 text-white text-xs font-black uppercase tracking-wider shadow-md hover:shadow-xl hover:scale-102 active:scale-98 transition-all cursor-pointer flex items-center gap-2 shrink-0 disabled:opacity-50"
             >
-              {isSaving ? 'Saving...' : 'Save Helplines & Settings'}
+              <Check className="w-4 h-4" />
+              <span>{isSaving ? 'Saving to Database...' : 'Save Helplines & Settings'}</span>
             </button>
           </div>
+
+          {/* TWO MAIN NUMBER CARDS (CALL VS WHATSAPP) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            {/* 1. DIRECT CALL / PHONE NUMBER CARD */}
+            <div className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-sky-100 hover:border-sky-300 transition-all shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-neutral-100 pb-3.5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 border border-sky-200 flex items-center justify-center shrink-0 shadow-2xs">
+                    <Phone className="w-5 h-5 stroke-[2.2]" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-sky-600 block">
+                      Number 1: Direct Voice Call Line
+                    </span>
+                    <h4 className="font-outfit font-black text-base text-neutral-900">
+                      Calling &amp; Hotline Phone Number
+                    </h4>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-sky-50 text-sky-800 border border-sky-200">
+                  For Calling Only
+                </span>
+              </div>
+
+              <p className="text-xs text-neutral-500 leading-relaxed">
+                Used whenever users click <strong>Call Now</strong>, top Navbar hotline, Floating Call button, or telephone (<code className="bg-neutral-100 px-1 py-0.5 rounded text-neutral-700">tel:</code>) links.
+              </p>
+
+              <div>
+                <label className="block text-xs font-extrabold uppercase tracking-wider text-neutral-700 mb-1.5">
+                  Phone Number (Display &amp; Call) *
+                </label>
+                <div className="relative">
+                  <Phone className="w-4 h-4 text-sky-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    required
+                    value={contactSettings.phone}
+                    onChange={(e) => setContactSettings(p => ({ ...p, phone: e.target.value, display_phone: e.target.value }))}
+                    placeholder="e.g. +91 87912 18377"
+                    className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-neutral-200 text-sm font-extrabold text-neutral-900 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 focus:outline-none transition bg-white"
+                  />
+                </div>
+              </div>
+
+              {/* Live Preview & Click-to-Call Test */}
+              <div className="p-3.5 rounded-2xl bg-sky-50/50 border border-sky-100 flex items-center justify-between text-xs">
+                <div>
+                  <span className="text-[11px] text-sky-800 font-bold block">Live Calling Link:</span>
+                  <code className="text-xs font-mono text-neutral-700">tel:{String(contactSettings.phone || '').replace(/[^\d+]/g, '')}</code>
+                </div>
+                <a
+                  href={`tel:${String(contactSettings.phone || '').replace(/[^\d+]/g, '')}`}
+                  className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center gap-1.5 transition shadow-2xs"
+                  title="Test Call in browser/phone"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Test Call</span>
+                </a>
+              </div>
+            </div>
+
+            {/* 2. DEDICATED WHATSAPP NUMBER CARD */}
+            <div className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-emerald-100 hover:border-emerald-300 transition-all shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-neutral-100 pb-3.5">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-[#25D366] border border-emerald-200 flex items-center justify-center shrink-0 shadow-2xs">
+                    <MessageSquare className="w-5 h-5 fill-[#25D366] text-[#25D366]" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 block">
+                      Number 2: Official WhatsApp Line
+                    </span>
+                    <h4 className="font-outfit font-black text-base text-neutral-900">
+                      WhatsApp Chat &amp; Booking Number
+                    </h4>
+                  </div>
+                </div>
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  For WhatsApp Only
+                </span>
+              </div>
+
+              <p className="text-xs text-neutral-500 leading-relaxed">
+                Used whenever users click <strong>Chat on WhatsApp</strong>, 1-Click WhatsApp Booking, or Contact form WhatsApp dispatch. <span className="font-bold text-emerald-700">Set to 8958489128.</span>
+              </p>
+
+              <div>
+                <label className="block text-xs font-extrabold uppercase tracking-wider text-neutral-700 mb-1.5">
+                  WhatsApp Number (10 digits or E.164) *
+                </label>
+                <div className="relative">
+                  <MessageSquare className="w-4 h-4 text-[#25D366] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    required
+                    value={contactSettings.whatsapp}
+                    onChange={(e) => setContactSettings(p => ({ ...p, whatsapp: e.target.value }))}
+                    placeholder="e.g. 8958489128 or 918958489128"
+                    className="w-full pl-10 pr-3.5 py-3 rounded-xl border border-neutral-200 text-sm font-extrabold text-neutral-900 focus:border-[#25D366] focus:ring-2 focus:ring-emerald-100 focus:outline-none transition bg-white"
+                  />
+                </div>
+              </div>
+
+              {/* Live Preview & Direct Test Link */}
+              <div className="p-3.5 rounded-2xl bg-emerald-50/50 border border-emerald-100 flex items-center justify-between text-xs">
+                <div>
+                  <span className="text-[11px] text-emerald-800 font-bold block">Sanitized wa.me URL:</span>
+                  <code className="text-xs font-mono text-neutral-700 truncate max-w-[180px] sm:max-w-xs block">
+                    https://wa.me/{String(contactSettings.whatsapp || '918958489128').replace(/\D/g, '').length === 10 ? `91${String(contactSettings.whatsapp || '918958489128').replace(/\D/g, '')}` : String(contactSettings.whatsapp || '918958489128').replace(/\D/g, '')}
+                  </code>
+                </div>
+                <a
+                  href={`https://wa.me/${String(contactSettings.whatsapp || '918958489128').replace(/\D/g, '').length === 10 ? `91${String(contactSettings.whatsapp || '918958489128').replace(/\D/g, '')}` : String(contactSettings.whatsapp || '918958489128').replace(/\D/g, '')}?text=${encodeURIComponent('Hello TrekToShikhar Team! Testing WhatsApp connection.')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs flex items-center gap-1.5 transition shadow-2xs"
+                  title="Open test chat in WhatsApp"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Test WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          {/* SECONDARY SETTINGS CARD: EMAIL, HOURS, EMERGENCY */}
+          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-neutral-200/90 shadow-2xs space-y-5">
+            <div className="border-b border-neutral-100 pb-3">
+              <h4 className="font-outfit font-black text-base text-neutral-900">
+                Support Operations &amp; Inquiries Info
+              </h4>
+              <p className="text-xs text-neutral-400">
+                Official email address, operation hours, emergency dispatch text, and response time promise.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label className="block text-xs font-bold text-neutral-700 mb-1.5">
+                  Official Inquiries Email *
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="email"
+                    required
+                    value={contactSettings.email}
+                    onChange={(e) => setContactSettings(p => ({ ...p, email: e.target.value }))}
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs sm:text-sm focus:border-[#E5383B] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-neutral-700 mb-1.5">
+                  Operational Support Hours
+                </label>
+                <div className="relative">
+                  <Clock className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={contactSettings.hours}
+                    onChange={(e) => setContactSettings(p => ({ ...p, hours: e.target.value }))}
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs sm:text-sm focus:border-[#E5383B] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-neutral-700 mb-1.5">
+                  24/7 Emergency Trail Dispatch Line
+                </label>
+                <div className="relative">
+                  <ShieldCheck className="w-4 h-4 text-[#E5383B] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={contactSettings.emergency_line}
+                    onChange={(e) => setContactSettings(p => ({ ...p, emergency_line: e.target.value }))}
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs sm:text-sm focus:border-[#E5383B] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-neutral-700 mb-1.5">
+                  Response Time Promise
+                </label>
+                <div className="relative">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={contactSettings.response_time}
+                    onChange={(e) => setContactSettings(p => ({ ...p, response_time: e.target.value }))}
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs sm:text-sm focus:border-[#E5383B] focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-neutral-100 flex justify-end">
+              <button
+                type="submit"
+                disabled={isSaving}
+                className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#E5383B] to-[#C92A2A] hover:bg-neutral-950 text-white text-xs font-black uppercase tracking-wider shadow-md hover:shadow-xl transition cursor-pointer disabled:opacity-50"
+              >
+                {isSaving ? 'Saving...' : 'Save Helplines & Settings'}
+              </button>
+            </div>
+          </div>
+
         </form>
       )}
 

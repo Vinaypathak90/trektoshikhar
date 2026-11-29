@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { useContact } from '../context/ContactContext';
 import { 
   Sparkles, 
   ArrowRight, 
@@ -17,6 +18,7 @@ import {
 export default function Navbar({ onBookClick }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { callUrl, displayPhone } = useContact();
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOverRedSection, setIsOverRedSection] = useState(false);
@@ -236,15 +238,16 @@ export default function Navbar({ onBookClick }) {
         {/* 3. RIGHT CTAs (DESKTOP) */}
         <div className="hidden sm:flex items-center gap-3">
           <a
-            href="tel:+918791218377"
+            href={callUrl}
             className={`hidden xl:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg transition-all ${
               isOverRedSection 
                 ? 'text-neutral-700 hover:text-black hover:bg-neutral-900/5' 
                 : 'text-white/90 hover:text-white hover:bg-white/10'
             }`}
+            title={`Direct Coordinator Line: ${displayPhone}`}
           >
             <PhoneCall className={`w-3.5 h-3.5 ${isOverRedSection ? 'text-[#E5383B]' : 'text-amber-300'}`} />
-            <span>+91 87912 18377</span>
+            <span>{displayPhone}</span>
           </a>
 
           <button
@@ -348,7 +351,7 @@ export default function Navbar({ onBookClick }) {
               }`}
             >
               <Mail className="w-4 h-4" />
-              <span>Contact Us (+91 87912 18377)</span>
+              <span>Contact Us ({displayPhone})</span>
             </button>
           </div>
         </div>
