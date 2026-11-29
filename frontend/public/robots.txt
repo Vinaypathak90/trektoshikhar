@@ -1,0 +1,18 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /shikhar-vault-772
+Disallow: /shikhar-vault-772/*
+Disallow: /shikhar-vault
+Disallow: /shikhar-vault/*
+
+# Crawl delay
+Crawl-delay: 1
+
+# Host
+Host: https://trektoshikhar.com
+
+# Sitemaps
+Sitemap: https://trektoshikhar.com/sitemap.xml
