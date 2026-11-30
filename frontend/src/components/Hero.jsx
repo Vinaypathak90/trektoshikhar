@@ -20,7 +20,7 @@ export default function Hero({ onExploreClick, onAboutClick }) {
       nextBatch: "22 Nov • 4 slots left",
       headlineLine1: "WALK THE UNTOUCHED TRAILS",
       cursiveText: "reach your shikhar",
-      subtitle: "Curated mountain expeditions with certified Himalayan leaders across Shimla, Dehradun, and the high peaks. Small batches, verified alpine gear, zero compromises on safety."
+      subtitle: "Curated mountain expeditions with certified Himalayan leaders across Haldwani, Dehradun, and Devbhoomi Uttarakhand. Small batches, verified alpine gear, zero compromises on safety."
     },
     {
       id: '2',

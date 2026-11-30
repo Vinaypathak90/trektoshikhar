@@ -201,8 +201,8 @@ export default function ContactUsPage({ onBackToHome, onOpenBookingModal }) {
     {
       id: 6,
       category: 'transport',
-      question: "How does pickup and transport work from Dehradun or Shimla?",
-      answer: "For Uttarakhand routes (Nag Tibba, Kedarkantha), shared pickup departs from Dehradun Railway Station at 6:30 AM in comfortable mountain cabs. For Himachal routes (Hatu Peak, Churdhar), pickups are organized from Shimla Old Bus Stand / ISBT."
+      question: "How does pickup and transport work from Dehradun or Haldwani / Kathgodam?",
+      answer: "For Garhwal Uttarakhand routes (Nag Tibba, Kedarkantha, Har Ki Dun), pickup departs from Dehradun Railway Station at 6:30 AM in comfortable mountain cabs. For Kumaon spiritual & lake circuits (Kainchi Dham, Jageshwar Dham, Nainital), pickups depart from Kathgodam / Haldwani Railway Station."
     }
   ]);
 

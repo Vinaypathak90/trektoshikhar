@@ -25,7 +25,7 @@ export const DEFAULT_ABOUT_SETTINGS = {
     'Every mountain range teaches humility, patience, and kinship. Here is how Trek to Shikhar grew from a handful of passionate Pahadi mountaineers into one of the most loved Himalayan trekking families.',
   story_image_url:
     'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=85',
-  story_caption_tag: 'Shimla & Dehradun Mountain Hubs',
+  story_caption_tag: 'Haldwani & Dehradun Mountain Hubs',
   story_caption_title: 'Small Batches • Big Hearts • Unhurried Summits',
   story_batch_title: '12–15 Max',
   story_batch_subtitle: 'Intimate Family Batches',
@@ -33,8 +33,8 @@ export const DEFAULT_ABOUT_SETTINGS = {
     {
       year: 'Chapter 01',
       tag: 'THE SPARK',
-      title: 'Born From a Simple Promise in the Foothills',
-      desc: 'Trek to Shikhar started out of Shimla and Dehradun when a tight-knit circle of mountain friends noticed something heartbreaking: trekking had become an assembly line of 45-person crowds where people were treated like ticket numbers. We promised to bring back the soul of the Himalayas.'
+      title: 'Born From a Simple Promise in Uttarakhand',
+      desc: 'Trek to Shikhar started out of Haldwani and Dehradun when a tight-knit circle of Pahadi mountain friends noticed something heartbreaking: trekking had become an assembly line of 45-person crowds where people were treated like ticket numbers. We promised to bring back the true soul of Devbhoomi Uttarakhand.'
     },
     {
       year: 'Chapter 02',
@@ -46,7 +46,7 @@ export const DEFAULT_ABOUT_SETTINGS = {
       year: 'Chapter 03',
       tag: 'THE SHIKHARITE BOND',
       title: 'A Lifelong Tribe of Mountain Lovers',
-      desc: 'What begins as strangers meeting at Dehradun station or Shimla ridge ends as lifelong friends sharing stories years later. That unbreakable bond is why our community lives by one motto: Once a Shikharite, Always a Shikharite.'
+      desc: 'What begins as strangers meeting at Dehradun or Kathgodam/Haldwani station ends as lifelong friends sharing stories years later. That unbreakable bond is why our community lives by one motto: Once a Shikharite, Always a Shikharite.'
     }
   ],
 

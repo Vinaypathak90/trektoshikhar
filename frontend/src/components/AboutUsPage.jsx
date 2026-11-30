@@ -112,7 +112,7 @@ export default function AboutUsPage({ onBackToHome, onExploreTreks, onContactWha
         id: d.id,
         url: d.image_url || d.url,
         title: d.title || 'Himalayan Expedition',
-        location: d.location || 'Uttarakhand & Himachal'
+        location: d.location || 'Uttarakhand (Haldwani & Dehradun Base)'
       }));
     }
     return ABOUT_FALLBACK_SLIDES;
@@ -159,7 +159,7 @@ export default function AboutUsPage({ onBackToHome, onExploreTreks, onContactWha
               id: d.id,
               url: d.image_url || d.url,
               title: d.title || 'Himalayan Expedition',
-              location: d.location || 'Uttarakhand & Himachal'
+              location: d.location || 'Uttarakhand (Haldwani & Dehradun Base)'
             }))
           );
         }
