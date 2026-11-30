@@ -36,24 +36,24 @@ export default function Hero({ onExploreClick, onAboutClick }) {
     {
       id: '3',
       url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80",
-      title: "Hatu Peak Snow Walk",
-      location: "Narkanda / Shimla (11,150 ft)",
-      highlight: "360° Himalayan Panorama",
-      nextBatch: "Weekend Escapes Open",
-      headlineLine1: "SHIMLA ALPINE ESCAPE",
-      cursiveText: "wander amidst pines",
-      subtitle: "Dense oak forests and ancient pine trails leading to panoramic Greater Himalayan vistas across Shrikhand Mahadev range."
+      title: "Kainchi Dham & Kumaon Circuit",
+      location: "Haldwani / Nainital Base",
+      highlight: "Spiritual Himalayan Circuit",
+      nextBatch: "Daily Departures from Haldwani",
+      headlineLine1: "KUMAON SPIRITUAL EXPEDITION",
+      cursiveText: "blessings at kainchi",
+      subtitle: "Experience sacred serenity at Neem Karoli Baba Ashram, Hanuman Garhi, and the ancient deodar cedar temples of Jageshwar Dham."
     },
     {
       id: '4',
       url: "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1920&q=80",
-      title: "Churdhar Sanctuary Summit",
-      location: "Himachal Shivalik (11,965 ft)",
-      highlight: "High Altitude Wilderness",
-      nextBatch: "Registration Live",
-      headlineLine1: "HIGHEST SHIVALIK PEAK",
+      title: "Har Ki Dun Valley of Gods",
+      location: "Garhwal Himalayas (11,700 ft)",
+      highlight: "Ancient Himalayan Cradle",
+      nextBatch: "Registration Live • Dehradun",
+      headlineLine1: "VALLEY OF ANCIENT LEGENDS",
       cursiveText: "untouched solitude",
-      subtitle: "Walk through glacial boulder fields and sacred deodar valleys in Himachal Pradesh with certified wilderness first responders."
+      subtitle: "Walk through ancient wooden villages, glacial river valleys, and sacred deodar forests in Devbhoomi Uttarakhand with certified wilderness first responders."
     }
   ];
 

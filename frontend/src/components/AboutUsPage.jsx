@@ -78,14 +78,14 @@ const ABOUT_FALLBACK_SLIDES = [
   {
     id: 'about-3',
     url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=85',
-    title: 'Hatu Peak Snow Walk',
-    location: 'Narkanda / Shimla (11,150 ft)'
+    title: 'Kainchi Dham & Kumaon Spiritual Circuit',
+    location: 'Haldwani / Nainital Base'
   },
   {
     id: 'about-4',
     url: 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1920&q=85',
-    title: 'Churdhar Sanctuary Summit',
-    location: 'Himachal Shivalik (11,965 ft)'
+    title: 'Har Ki Dun Valley of Gods',
+    location: 'Garhwal Himalayas (11,700 ft)'
   }
 ];
 
