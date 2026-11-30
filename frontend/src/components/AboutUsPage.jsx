@@ -37,6 +37,7 @@ import {
   getCachedAboutUs,
   getAboutUs
 } from '../lib/aboutUsApi';
+import { getHeroImageUrl, getDetailBannerUrl, getCardThumbnailUrl } from '../lib/imageOptimizer';
 
 // Export default team list for backwards compatibility
 export const TEAM_MEMBERS = DEFAULT_TEAM_MEMBERS;
@@ -262,7 +263,7 @@ export default function AboutUsPage({ onBackToHome, onExploreTreks, onContactWha
               }`}
             >
               <img
-                src={slide.url}
+                src={getHeroImageUrl(slide.url, 1400)}
                 alt={slide.title}
                 loading={idx === 0 ? 'eager' : 'lazy'}
                 decoding="async"
@@ -405,8 +406,10 @@ export default function AboutUsPage({ onBackToHome, onExploreTreks, onContactWha
             <div className="lg:col-span-5 relative">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-neutral-200 aspect-[4/5] group">
                 <img
-                  src={settings.story_image_url || DEFAULT_ABOUT_SETTINGS.story_image_url}
+                  src={getDetailBannerUrl(settings.story_image_url || DEFAULT_ABOUT_SETTINGS.story_image_url, 900)}
                   alt="Trek To Shikhar Community on Himalayan Trail"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
@@ -528,9 +531,10 @@ export default function AboutUsPage({ onBackToHome, onExploreTreks, onContactWha
                   {/* Portrait Photo */}
                   <div className="relative h-72 sm:h-80 w-full overflow-hidden bg-neutral-900">
                     <img
-                      src={member.photo}
+                      src={getCardThumbnailUrl(member.photo, 450)}
                       alt={member.name}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700 ease-out"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/15 to-transparent" />
@@ -785,8 +789,10 @@ export default function AboutUsPage({ onBackToHome, onExploreTreks, onContactWha
                   {/* Left Photo Column */}
                   <div className="md:col-span-5 relative bg-neutral-900 min-h-[280px] md:min-h-full">
                     <img
-                      src={activeMember.photo}
+                      src={getCardThumbnailUrl(activeMember.photo, 600)}
                       alt={activeMember.name}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-transparent to-transparent" />

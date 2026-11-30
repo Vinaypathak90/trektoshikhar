@@ -22,6 +22,7 @@ import {
   getCachedGallery,
   getGalleryData
 } from '../lib/galleryApi';
+import { getGridThumbnailUrl, getHeroImageUrl } from '../lib/imageOptimizer';
 import GalleryLightboxModal from './GalleryLightboxModal';
 
 export default function GalleryPage({ onBackToHome, onExploreTreks, onContactWhatsApp }) {
@@ -182,7 +183,7 @@ export default function GalleryPage({ onBackToHome, onExploreTreks, onContactWha
               }`}
             >
               <img
-                src={slide.url}
+                src={getHeroImageUrl(slide.url, 1400)}
                 alt={slide.title}
                 loading={idx === 0 ? 'eager' : 'lazy'}
                 decoding="async"
@@ -587,9 +588,9 @@ function GalleryPhotoCard({ photo, onClick }) {
       onClick={onClick}
       className="group relative rounded-3xl overflow-hidden h-72 sm:h-80 w-full text-left bg-neutral-900 border border-neutral-200/80 shadow-sm hover:shadow-[0_24px_54px_-12px_rgba(229,56,59,0.34)] hover:border-[#E5383B] hover:-translate-y-2 transition-all duration-350 ease-out transform-gpu cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#E5383B]"
     >
-      {/* Ultra-HD Photo */}
+      {/* Ultra-HD Photo (Optimized 500px WebP) */}
       <img
-        src={photo.url}
+        src={getGridThumbnailUrl(photo.url, 500)}
         alt={photo.title}
         loading="lazy"
         decoding="async"

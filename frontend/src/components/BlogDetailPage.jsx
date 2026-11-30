@@ -31,6 +31,7 @@ import {
 import { BLOG_POSTS, getBlogBySlug } from '../data/blogsData';
 import { getBlogPostBySlug } from '../lib/blogApi';
 import { TREKS } from '../data/treksData';
+import { getDetailBannerUrl, getCardThumbnailUrl, getAvatarUrl } from '../lib/imageOptimizer';
 
 const SAVED_BLOGS_KEY = 'tts_saved_blogs';
 
@@ -203,8 +204,10 @@ export default function BlogDetailPage({ onBookTrek }) {
         {/* Background Cover Image with Scrim */}
         <div className="absolute inset-0 pointer-events-none z-0">
           <img
-            src={post.coverImage}
+            src={getCardThumbnailUrl(post.coverImage, 400)}
             alt={post.title}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover opacity-25 filter blur-xs transform scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/80 to-neutral-950/90" />
@@ -300,8 +303,10 @@ export default function BlogDetailPage({ onBookTrek }) {
           <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <img
-                src={post.author.avatar}
+                src={getAvatarUrl(post.author.avatar, 96)}
                 alt={post.author.name}
+                loading="lazy"
+                decoding="async"
                 className="w-12 h-12 rounded-full object-cover ring-2 ring-[#FFD700]"
               />
               <div>
@@ -339,8 +344,11 @@ export default function BlogDetailPage({ onBookTrek }) {
             {/* Lead HD Photo Card with Rounded Glass Caption */}
             <div className="rounded-3xl overflow-hidden border border-neutral-200/90 shadow-md">
               <img
-                src={post.coverImage}
+                src={getDetailBannerUrl(post.coverImage, 1100)}
                 alt={post.title}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 className="w-full h-80 sm:h-96 object-cover"
               />
               <div className="p-4 bg-neutral-900 text-white flex items-center justify-between gap-3 text-xs">
@@ -449,8 +457,10 @@ export default function BlogDetailPage({ onBookTrek }) {
                   {section.image && (
                     <div className="my-6 rounded-3xl overflow-hidden border border-neutral-200">
                       <img
-                        src={section.image.url}
+                        src={getDetailBannerUrl(section.image.url, 900)}
                         alt={section.image.caption || section.heading}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-72 sm:h-80 object-cover"
                       />
                       {section.image.caption && (
@@ -487,8 +497,10 @@ export default function BlogDetailPage({ onBookTrek }) {
             {/* Author Biography Footer Card */}
             <div className="rounded-3xl p-6 sm:p-8 bg-neutral-50 border border-neutral-200/90 flex flex-col sm:flex-row items-start sm:items-center gap-5">
               <img
-                src={post.author.avatar}
+                src={getAvatarUrl(post.author.avatar, 128)}
                 alt={post.author.name}
+                loading="lazy"
+                decoding="async"
                 className="w-16 h-16 rounded-full object-cover ring-2 ring-[#E5383B] shrink-0"
               />
               <div className="space-y-1">
@@ -591,8 +603,10 @@ export default function BlogDetailPage({ onBookTrek }) {
                 <div className="rounded-3xl overflow-hidden border border-neutral-800 bg-neutral-950 text-white shadow-xl relative">
                   <div className="relative h-44 overflow-hidden">
                     <img
-                      src={relatedTrek.heroImages ? relatedTrek.heroImages[0] : post.coverImage}
+                      src={getCardThumbnailUrl(relatedTrek.heroImages ? relatedTrek.heroImages[0] : post.coverImage, 480)}
                       alt={relatedTrek.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent" />
@@ -704,8 +718,10 @@ export default function BlogDetailPage({ onBookTrek }) {
                 <div>
                   <div className="relative h-48 overflow-hidden bg-neutral-900">
                     <img
-                      src={other.coverImage}
+                      src={getCardThumbnailUrl(other.coverImage, 480)}
                       alt={other.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent" />

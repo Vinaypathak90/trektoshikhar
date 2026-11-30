@@ -30,6 +30,7 @@ import {
   getCachedBlogs,
   getBlogData
 } from '../lib/blogApi';
+import { getHeroImageUrl, getCardThumbnailUrl, getAvatarUrl } from '../lib/imageOptimizer';
 
 const SAVED_BLOGS_KEY = 'tts_saved_blogs';
 
@@ -226,7 +227,7 @@ export default function BlogPage({ onBackToHome, onExploreTreks, onContactWhatsA
               }`}
             >
               <img
-                src={slide.url}
+                src={getHeroImageUrl(slide.url, 1400)}
                 alt={slide.title}
                 loading={idx === 0 ? 'eager' : 'lazy'}
                 decoding="async"
@@ -401,8 +402,10 @@ export default function BlogPage({ onBackToHome, onExploreTreks, onContactWhatsA
             {/* Left 6 Cols: Dramatic Cover Photo */}
             <div className="lg:col-span-6 relative h-72 sm:h-96 lg:h-auto min-h-[340px] overflow-hidden">
               <img
-                src={featuredPost.coverImage}
+                src={getCardThumbnailUrl(featuredPost.coverImage, 900)}
                 alt={featuredPost.title}
+                loading="eager"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/20 to-black/20 lg:bg-gradient-to-r lg:from-transparent lg:via-neutral-950/20 lg:to-neutral-950" />
@@ -477,8 +480,10 @@ export default function BlogPage({ onBackToHome, onExploreTreks, onContactWhatsA
               <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <img
-                    src={featuredPost.author.avatar}
+                    src={getAvatarUrl(featuredPost.author.avatar, 90)}
                     alt={featuredPost.author.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-11 h-11 rounded-full object-cover ring-2 ring-[#FFD700]/60"
                   />
                   <div>
@@ -655,7 +660,7 @@ export default function BlogPage({ onBackToHome, onExploreTreks, onContactWhatsA
                     {/* Card Cover Image */}
                     <div className="relative h-56 overflow-hidden bg-neutral-900">
                       <img
-                        src={post.coverImage}
+                        src={getCardThumbnailUrl(post.coverImage, 600)}
                         alt={post.title}
                         loading="lazy"
                         decoding="async"
@@ -740,8 +745,10 @@ export default function BlogPage({ onBackToHome, onExploreTreks, onContactWhatsA
                   <div className="px-6 py-4 bg-neutral-50/80 border-t border-neutral-100 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <img
-                        src={post.author.avatar}
+                        src={getAvatarUrl(post.author.avatar, 80)}
                         alt={post.author.name}
+                        loading="lazy"
+                        decoding="async"
                         className="w-8 h-8 rounded-full object-cover ring-1 ring-neutral-300 shrink-0"
                       />
                       <div className="min-w-0">

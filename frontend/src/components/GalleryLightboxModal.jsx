@@ -17,6 +17,7 @@ import {
   ArrowRight,
   Maximize2
 } from 'lucide-react';
+import { getDetailBannerUrl, getCardThumbnailUrl } from '../lib/imageOptimizer';
 
 /**
  * Reusable Ultra-Stylish Interactive Photo Lightbox Modal
@@ -310,9 +311,9 @@ export default function GalleryLightboxModal({
             </button>
           )}
 
-          {/* Main Zoomable Image */}
+          {/* Main Zoomable Image (Optimized 1600px) */}
           <img
-            src={activePhoto.url}
+            src={getDetailBannerUrl(activePhoto.url, 1600)}
             alt={activePhoto.title}
             draggable={false}
             style={{
@@ -462,8 +463,10 @@ export default function GalleryLightboxModal({
                 title={item.title}
               >
                 <img
-                  src={item.url}
+                  src={getCardThumbnailUrl(item.url, 180)}
                   alt={item.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </button>

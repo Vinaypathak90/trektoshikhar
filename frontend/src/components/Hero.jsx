@@ -7,13 +7,14 @@ import {
   Flame 
 } from 'lucide-react';
 import { getHeroSlides, getCachedHeroSlides } from '../lib/heroApi';
+import { getHeroImageUrl } from '../lib/imageOptimizer';
 
 export default function Hero({ onExploreClick, onAboutClick }) {
-  // Initial fallback slides in case network is initializing
+  // Initial fallback slides in case network is initializing (optimized dimensions)
   const fallbackSlides = [
     {
       id: '1',
-      url: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1920&q=80",
+      url: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1400&q=75",
       title: "Kedarkantha Summit Ridge",
       location: "Uttarakhand (12,500 ft)",
       highlight: "Winter Snow Expedition",
@@ -24,7 +25,7 @@ export default function Hero({ onExploreClick, onAboutClick }) {
     },
     {
       id: '2',
-      url: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80",
+      url: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1400&q=75",
       title: "Nag Tibba Alpine Crest",
       location: "Dehradun / Pantwari (9,915 ft)",
       highlight: "Best Weekend Trek",
@@ -35,7 +36,7 @@ export default function Hero({ onExploreClick, onAboutClick }) {
     },
     {
       id: '3',
-      url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80",
+      url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=75",
       title: "Kainchi Dham & Kumaon Circuit",
       location: "Haldwani / Nainital Base",
       highlight: "Spiritual Himalayan Circuit",
@@ -46,7 +47,7 @@ export default function Hero({ onExploreClick, onAboutClick }) {
     },
     {
       id: '4',
-      url: "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1920&q=80",
+      url: "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1400&q=75",
       title: "Har Ki Dun Valley of Gods",
       location: "Garhwal Himalayas (11,700 ft)",
       highlight: "Ancient Himalayan Cradle",
@@ -112,11 +113,23 @@ export default function Hero({ onExploreClick, onAboutClick }) {
     return () => { isMounted = false; };
   }, []);
 
+  // Staggered slide loading: only slide 0 downloads on initial load, subsequent slides preload on demand
+  const [loadedSlides, setLoadedSlides] = useState(() => new Set([0]));
+
   // Slide transition timer: 4.5 seconds for lively movement
   useEffect(() => {
     if (slides.length <= 1) return;
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
+      setCurrentSlide((prev) => {
+        const next = (prev + 1) % slides.length;
+        setLoadedSlides((loaded) => {
+          if (loaded.has(next)) return loaded;
+          const updated = new Set(loaded);
+          updated.add(next);
+          return updated;
+        });
+        return next;
+      });
     }, 4500);
     return () => clearInterval(timer);
   }, [slides.length]);
@@ -130,24 +143,33 @@ export default function Hero({ onExploreClick, onAboutClick }) {
           1. ULTRA-HD CINEMATIC BACKGROUND (FASTER RIGHT-TO-LEFT & ZOOM SWEEP)
          ==================================================================== */}
       <div className="absolute inset-0 w-full h-full overflow-hidden select-none z-0 pointer-events-none">
-        {slides.map((slide, idx) => (
-          <div
-            key={slide.id || idx}
-            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out transform-gpu ${
-              idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-            }`}
-          >
-            <img 
-              src={slide.url} 
-              alt={slide.title}
-              loading={idx === 0 ? "eager" : "lazy"}
-              decoding="async"
-              className={`w-full h-full object-cover object-center transform-gpu ${
-                idx === currentSlide ? 'animate-luxury-right-to-left' : ''
+        {slides.map((slide, idx) => {
+          const isLoaded = idx === 0 || loadedSlides.has(idx);
+          const isCurrent = idx === currentSlide;
+          const optimizedUrl = getHeroImageUrl(slide.url, 1400);
+
+          return (
+            <div
+              key={slide.id || idx}
+              className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out transform-gpu ${
+                isCurrent ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
               }`}
-            />
-          </div>
-        ))}
+            >
+              {isLoaded && (
+                <img 
+                  src={optimizedUrl} 
+                  alt={slide.title}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding={idx === 0 ? "sync" : "async"}
+                  fetchPriority={idx === 0 ? "high" : "low"}
+                  className={`w-full h-full object-cover object-center transform-gpu ${
+                    isCurrent ? 'animate-luxury-right-to-left' : ''
+                  }`}
+                />
+              )}
+            </div>
+          );
+        })}
 
         {/* Crisp Cinematic Mesh: Keeps photo sharp while text remains legible */}
         <div 

@@ -23,6 +23,7 @@ import {
   Download
 } from 'lucide-react';
 import { TREKS, AGENCY_CONTACT } from '../data/treksData';
+import { getDetailBannerUrl } from '../lib/imageOptimizer';
 import { getTrekBySlug, getCachedTrekBySlug } from '../lib/trekApi';
 
 export default function TrekDetailPage({ trek: propTrek, onBack, onBookTrek }) {
@@ -181,24 +182,34 @@ export default function TrekDetailPage({ trek: propTrek, onBack, onBookTrek }) {
       <section className="relative h-[68vh] min-h-[500px] max-h-[720px] overflow-hidden bg-neutral-900 text-white flex items-center justify-center">
         
         {/* Carousel Layers with Luxury Right-to-Left Sweep & Zoom Animation */}
-        {heroImages.map((img, idx) => (
-          <div
-            key={idx}
-            className={`absolute inset-0 transition-opacity duration-1000 transform-gpu ${
-              idx === activeImageIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-            }`}
-          >
-            <img
-              src={img}
-              alt={`${trek.title} view ${idx + 1}`}
-              loading={idx === 0 ? "eager" : "lazy"}
-              decoding="async"
-              className={`w-full h-full object-cover transform-gpu ${
-                idx === activeImageIndex ? 'animate-luxury-right-to-left' : ''
+        {heroImages.map((img, idx) => {
+          const isCurrent = idx === activeImageIndex;
+          const isNext = idx === (activeImageIndex + 1) % heroImages.length;
+          const shouldLoad = idx === 0 || isCurrent || isNext;
+          const optimizedBannerUrl = getDetailBannerUrl(img, 1200);
+
+          return (
+            <div
+              key={idx}
+              className={`absolute inset-0 transition-opacity duration-1000 transform-gpu ${
+                isCurrent ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
               }`}
-            />
-          </div>
-        ))}
+            >
+              {shouldLoad && (
+                <img
+                  src={optimizedBannerUrl}
+                  alt={`${trek.title} view ${idx + 1}`}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding={idx === 0 ? "sync" : "async"}
+                  fetchPriority={idx === 0 ? "high" : "low"}
+                  className={`w-full h-full object-cover transform-gpu ${
+                    isCurrent ? 'animate-luxury-right-to-left' : ''
+                  }`}
+                />
+              )}
+            </div>
+          );
+        })}
 
         {/* Cinematic Scrim Gradient */}
         <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/90 via-black/35 to-black/30 pointer-events-none" />

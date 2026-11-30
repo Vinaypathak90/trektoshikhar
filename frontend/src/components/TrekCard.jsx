@@ -1,20 +1,12 @@
 import React from 'react';
 import { ChevronRight, MessageSquare, Eye } from 'lucide-react';
-
-// Automatically optimize thumbnail dimensions for 60fps buttery decoding
-const getThumbnailUrl = (url) => {
-  if (!url) return '';
-  if (url.includes('unsplash.com')) {
-    return url.replace(/w=\d+/, 'w=640').replace(/q=\d+/, 'q=75');
-  }
-  return url;
-};
+import { getCardThumbnailUrl } from '../lib/imageOptimizer';
 
 export default function TrekCard({ trek, onSelectTrek, onBookTrek }) {
   if (!trek) return null;
 
-  const rawImg = (trek.heroImages && trek.heroImages[0]) || (trek.hero_images && trek.hero_images[0]) || trek.image || 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=640&q=75';
-  const thumbUrl = getThumbnailUrl(rawImg);
+  const rawImg = (trek.heroImages && trek.heroImages[0]) || (trek.hero_images && trek.hero_images[0]) || trek.image;
+  const thumbUrl = getCardThumbnailUrl(rawImg, 640);
 
   const durationText = trek.days || (trek.duration ? trek.duration.split('/')[0].trim() : '2 Days');
   const distanceText = trek.distanceKm || (trek.distance ? trek.distance.split(' ')[0] + ' Km' : '16 Km');
