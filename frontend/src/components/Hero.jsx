@@ -14,7 +14,7 @@ export default function Hero({ onExploreClick, onAboutClick }) {
   const fallbackSlides = [
     {
       id: '1',
-      url: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1400&q=75",
+      url: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1920&q=85",
       title: "Kedarkantha Summit Ridge",
       location: "Uttarakhand (12,500 ft)",
       highlight: "Winter Snow Expedition",
@@ -25,7 +25,7 @@ export default function Hero({ onExploreClick, onAboutClick }) {
     },
     {
       id: '2',
-      url: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1400&q=75",
+      url: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=85",
       title: "Nag Tibba Alpine Crest",
       location: "Dehradun / Pantwari (9,915 ft)",
       highlight: "Best Weekend Trek",
@@ -36,7 +36,7 @@ export default function Hero({ onExploreClick, onAboutClick }) {
     },
     {
       id: '3',
-      url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=75",
+      url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=85",
       title: "Kainchi Dham & Kumaon Circuit",
       location: "Haldwani / Nainital Base",
       highlight: "Spiritual Himalayan Circuit",
@@ -47,7 +47,7 @@ export default function Hero({ onExploreClick, onAboutClick }) {
     },
     {
       id: '4',
-      url: "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1400&q=75",
+      url: "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1920&q=85",
       title: "Har Ki Dun Valley of Gods",
       location: "Garhwal Himalayas (11,700 ft)",
       highlight: "Ancient Himalayan Cradle",
@@ -146,7 +146,7 @@ export default function Hero({ onExploreClick, onAboutClick }) {
         {slides.map((slide, idx) => {
           const isLoaded = idx === 0 || loadedSlides.has(idx);
           const isCurrent = idx === currentSlide;
-          const optimizedUrl = getHeroImageUrl(slide.url, 1400);
+          const optimizedUrl = getHeroImageUrl(slide.url, 1920);
 
           return (
             <div

@@ -183,7 +183,7 @@ export default function GalleryPage({ onBackToHome, onExploreTreks, onContactWha
               }`}
             >
               <img
-                src={getHeroImageUrl(slide.url, 1400)}
+                src={getHeroImageUrl(slide.url, 1920)}
                 alt={slide.title}
                 loading={idx === 0 ? 'eager' : 'lazy'}
                 decoding="async"

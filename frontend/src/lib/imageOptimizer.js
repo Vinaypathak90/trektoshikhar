@@ -1,21 +1,21 @@
 /**
  * Universal Image Optimization Engine for TrekToShikhar
  * Automatically applies on-the-fly edge transformations for Cloudinary & Unsplash,
- * reducing file sizes by up to 90% while maintaining crisp visual fidelity.
+ * reducing file sizes by up to 85% while delivering razor-sharp, Ultra-HD Retina clarity.
  */
 
-const DEFAULT_FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=640&q=75';
+const DEFAULT_FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=85';
 
 /**
  * Clean & optimize any image URL
  * @param {string} url - Raw image URL (Cloudinary, Unsplash, or relative)
  * @param {object} options - Sizing and quality options
- * @param {number} [options.width=800] - Target width in pixels
- * @param {number} [options.quality=75] - Quality setting (1-100)
+ * @param {number} [options.width=1200] - Target width in pixels (Retina-aware)
+ * @param {number} [options.quality=85] - Quality setting (1-100)
  * @param {string} [options.crop='limit'] - Cloudinary crop mode: 'limit' | 'fill' | 'scale'
  * @returns {string} Fully optimized URL
  */
-export function optimizeImage(url, { width = 800, quality = 75, crop = 'limit' } = {}) {
+export function optimizeImage(url, { width = 1200, quality = 85, crop = 'limit' } = {}) {
   if (!url || typeof url !== 'string') return '';
   const trimmed = url.trim();
   if (!trimmed) return '';
@@ -31,8 +31,7 @@ export function optimizeImage(url, { width = 800, quality = 75, crop = 'limit' }
   }
 
   // 2. Cloudinary on-the-fly dynamic optimization
-  // Example: https://res.cloudinary.com/<cloud_name>/image/upload/v12345/sample.jpg
-  // Target:  https://res.cloudinary.com/<cloud_name>/image/upload/f_auto,q_auto,w_800,c_limit/v12345/sample.jpg
+  // Uses q_auto:best to preserve sharp mountain edges, snow textures, and text
   if (trimmed.includes('res.cloudinary.com') && trimmed.includes('/upload/')) {
     // Avoid double transformation if already present
     if (
@@ -43,13 +42,12 @@ export function optimizeImage(url, { width = 800, quality = 75, crop = 'limit' }
       return trimmed;
     }
 
-    const transformParams = `f_auto,q_auto:good,w_${width},c_${crop}`;
+    const transformParams = `f_auto,q_auto:best,w_${width},c_${crop}`;
     return trimmed.replace('/upload/', `/upload/${transformParams}/`);
   }
 
   // 3. Unsplash on-the-fly imgix optimization
-  // Example: https://images.unsplash.com/photo-1234?auto=format&fit=crop&w=1920&q=80
-  // Target:  https://images.unsplash.com/photo-1234?auto=format&fit=crop&w=800&q=75
+  // Preserves high-definition resolution and rich dynamic contrast
   if (trimmed.includes('images.unsplash.com')) {
     try {
       const urlObj = new URL(trimmed);
@@ -74,36 +72,36 @@ export function optimizeImage(url, { width = 800, quality = 75, crop = 'limit' }
 }
 
 /**
- * Preset for Hero Slider backgrounds (Desktop/Tablet high-res)
+ * Preset for Hero Slider backgrounds (Ultra-HD 1920px Retina-ready)
  */
-export function getHeroImageUrl(url, width = 1400) {
-  return optimizeImage(url, { width, quality: 75, crop: 'limit' }) || DEFAULT_FALLBACK_IMAGE;
+export function getHeroImageUrl(url, width = 1920) {
+  return optimizeImage(url, { width, quality: 85, crop: 'limit' }) || DEFAULT_FALLBACK_IMAGE;
 }
 
 /**
- * Preset for Trek Cards and Catalog Grid items
+ * Preset for Trek Cards and Catalog Grid items (800px 2x Retina crisp)
  */
-export function getCardThumbnailUrl(url, width = 640) {
-  return optimizeImage(url, { width, quality: 75, crop: 'limit' }) || DEFAULT_FALLBACK_IMAGE;
+export function getCardThumbnailUrl(url, width = 800) {
+  return optimizeImage(url, { width, quality: 82, crop: 'limit' }) || DEFAULT_FALLBACK_IMAGE;
 }
 
 /**
- * Preset for Photo Gallery Grid tiles
+ * Preset for Photo Gallery Grid tiles (720px crisp)
  */
-export function getGridThumbnailUrl(url, width = 500) {
-  return optimizeImage(url, { width, quality: 75, crop: 'limit' }) || DEFAULT_FALLBACK_IMAGE;
+export function getGridThumbnailUrl(url, width = 720) {
+  return optimizeImage(url, { width, quality: 82, crop: 'limit' }) || DEFAULT_FALLBACK_IMAGE;
 }
 
 /**
- * Preset for Trek Detail Hero Banner & Modal Carousel
+ * Preset for Trek Detail Hero Banner & Full-width Headers (1920px crisp)
  */
-export function getDetailBannerUrl(url, width = 1200) {
-  return optimizeImage(url, { width, quality: 80, crop: 'limit' }) || DEFAULT_FALLBACK_IMAGE;
+export function getDetailBannerUrl(url, width = 1920) {
+  return optimizeImage(url, { width, quality: 85, crop: 'limit' }) || DEFAULT_FALLBACK_IMAGE;
 }
 
 /**
- * Preset for Team Members, Guides, and User Avatars
+ * Preset for Team Members, Guides, and User Avatars (240px crisp)
  */
-export function getAvatarUrl(url, width = 160) {
-  return optimizeImage(url, { width, quality: 80, crop: 'fill' }) || DEFAULT_FALLBACK_IMAGE;
+export function getAvatarUrl(url, width = 240) {
+  return optimizeImage(url, { width, quality: 85, crop: 'fill' }) || DEFAULT_FALLBACK_IMAGE;
 }

@@ -311,9 +311,9 @@ export default function GalleryLightboxModal({
             </button>
           )}
 
-          {/* Main Zoomable Image (Optimized 1600px) */}
+          {/* Main Zoomable Image (Ultra-HD 2400px for sharp zooming) */}
           <img
-            src={getDetailBannerUrl(activePhoto.url, 1600)}
+            src={getDetailBannerUrl(activePhoto.url, 2400)}
             alt={activePhoto.title}
             draggable={false}
             style={{
